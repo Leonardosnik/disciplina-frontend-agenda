@@ -17,9 +17,11 @@ public class EventoController {
     // Lista eventos
     @GetMapping("/")
     public String home(Model model) {
-        model.addAttribute("eventos", eventoRepository.findAll());
-        return "index";
-    }
+    model.addAttribute("eventos", eventoRepository.findAll());
+    model.addAttribute("evento", new Evento());
+    return "index";
+}
+
 
     // Abre formulário novo
     @GetMapping("/cadastro")
